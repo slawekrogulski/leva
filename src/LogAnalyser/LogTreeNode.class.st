@@ -1,0 +1,73 @@
+"
+LogTreeNode
+"
+Class {
+	#name : 'LogTreeNode',
+	#superclass : 'Object',
+	#instVars : [
+		'label',
+		'title',
+		'children',
+		'entry',
+		'date'
+	],
+	#category : 'LogAnalyser',
+	#package : 'LogAnalyser'
+}
+
+{ #category : 'accessing' }
+LogTreeNode >> children [
+	^ children ifNil: [ #() ]
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> children: aCollection [
+	children := aCollection
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> count [
+	^ entry
+		ifNotNil: [ 1 ]
+		ifNil: [ self children sum: #count ]
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> date [
+	^ date ifNil: [ '' ]
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> date: aString [
+	date := aString
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> entry [
+	^ entry
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> entry: aLogEntry [
+	entry := aLogEntry
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> label [
+	^ label ifNil: [ '' ]
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> label: aString [
+	label := aString
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> title [
+	^ title ifNil: [ '' ]
+]
+
+{ #category : 'accessing' }
+LogTreeNode >> title: aString [
+	title := aString
+]
