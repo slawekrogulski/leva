@@ -54,7 +54,7 @@ LogTreeNode >> entry: aLogEntry [
 
 { #category : 'accessing' }
 LogTreeNode >> label [
-	^ label ifNil: [ '' ]
+	^ label ifNil: [ '' ] ifNotNil: [ children ifNil: [ label ] ifNotNil: [label , ' (', self count asString , ')']]
 ]
 
 { #category : 'accessing' }

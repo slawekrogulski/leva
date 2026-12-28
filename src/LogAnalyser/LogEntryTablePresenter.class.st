@@ -20,14 +20,10 @@ LogEntryTablePresenter class >> openOn: aCollection [
 LogEntryTablePresenter >> buildTree [
 	"Group entries: Year → Month → Week → leaves"
 	| byYear |
-	byYear := (self model ifNil: [ #() ]) groupedBy: [ :entry |
-		(DateAndTime fromString: entry time) year ].
+	byYear := (self model ifNil: [ #() ]) groupedBy: [ :entry | (DateAndTime fromString: entry time) year ].
 	^ byYear keys asSortedCollection  collect: [ :year |
 		| yearNode months |
-		months := (byYear at: year) groupedBy: [ :entry |
-			|d|
-			d := (DateAndTime fromString: entry time).
-			d asMonth].
+		months := (byYear at: year) groupedBy: [ :entry | (DateAndTime fromString: entry time) asMonth.].
 		yearNode := LogTreeNode new
 			label: year asString;
 			children: (((months keys) asSortedCollection: [:a :b | a index < b index ]) collect: [ :month |
@@ -49,13 +45,10 @@ LogEntryTablePresenter >> buildTree [
 									entry: e;
 									yourself ]);
 							yourself.
-							weekNode label: 'W' , week asString, ' (', (weekNode count) asString, ')'. 
 						weekNode ]);
 					yourself.
-					monthNode label: month name, ' (', (monthNode count) asString, ')'.
 				monthNode ]);
 			yourself.
-			yearNode label: year asString, ' (', (yearNode count) asString, ')'.
 		yearNode ]
 ]
 
