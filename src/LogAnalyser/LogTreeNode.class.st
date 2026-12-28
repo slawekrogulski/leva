@@ -53,6 +53,11 @@ LogTreeNode >> entry: aLogEntry [
 ]
 
 { #category : 'accessing' }
+LogTreeNode >> file [
+  ^entry ifNotNil: [ entry file asFileReference basename ]
+]
+
+{ #category : 'accessing' }
 LogTreeNode >> label [
 	^ label ifNil: [ '' ] ifNotNil: [ children ifNil: [ label ] ifNotNil: [label , ' (', self count asString , ')']]
 ]
