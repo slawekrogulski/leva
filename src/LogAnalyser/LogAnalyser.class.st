@@ -13,13 +13,14 @@ Class {
 
 { #category : 'loading' }
 LogAnalyser >> load [ 
-| filePath |
+"| filePath |
 
 filePath := '/run/media/spr/BACKUP001/Downloads/download_best.json.log' asFileReference.
+filePath := '/Volumes/DATAX01/Downloads/download_best.json.log' asFileReference ."
 "Or: filePath := UIManager default chooseExistingFileReference: 'Select JSONL log' extensions: #('jsonl' 'ndjson' 'log' 'txt')."
 
 records := OrderedCollection new.
-filePath readStreamDo: [ :stream |
+self logFileStreamDo: [ :stream |
 	[ stream atEnd ] whileFalse: [
 		| line |
 		line := stream nextLine trimBoth.
@@ -42,6 +43,20 @@ filePath readStreamDo: [ :stream |
 	]
 ].
 "
+]
+
+{ #category : 'accessing' }
+LogAnalyser >> logFileStreamDo: aBlock [
+  | filePaths logFileName |
+  logFileName := 'download_best.json.log'.
+  filePaths := OrderedCollection new.
+  filePaths add: '/run/media/spr/BACKUP001/Downloads/'.
+  filePaths add: '/Volumes/DATAX01/Downloads/'.
+  filePaths 
+    detect: [ :path | (path , logFileName) asFileReference isFile ] 
+    ifFound: [ :path | (path , logFileName) asFileReference readStreamDo: aBlock ] 
+    ifNone: [ NotFound signal: 'log file not found' ]
+
 ]
 
 { #category : 'accessing' }
