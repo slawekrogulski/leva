@@ -17,6 +17,13 @@ ManifestLogAnalyser class >> ruleBadMessageRule2V1FalsePositive [
 ]
 
 { #category : 'code-critics' }
+ManifestLogAnalyser class >> ruleReCyclomaticComplexityRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#LogEntryTablePresenter #buildTree #false)) #'2026-12-28T16:28:21.397972+08:00') )
+]
+
+{ #category : 'code-critics' }
 ManifestLogAnalyser class >> ruleTempsReadBeforeWrittenRuleV1FalsePositive [
 
 	<ignoreForCoverage>
