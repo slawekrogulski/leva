@@ -45,14 +45,25 @@ filePath readStreamDo: [ :stream |
 "
 ]
 
+{ #category : 'log' }
+LogAnalyser >> logFileName [ 
+  ^'download_best.json.log'.
+]
+
+{ #category : 'as yet unclassified' }
+LogAnalyser >> logFilePaths [
+  |fps|
+  fps := OrderedCollection new.
+  fps add: '/run/media/spr/BACKUP001/Downloads/'.
+  fps add: '/Volumes/DATAX01/Downloads/'.
+  ^#('/run/media/spr/BACKUP001/Downloads/' '/Volumes/DATAX01/Downloads/')
+]
+
 { #category : 'accessing' }
 LogAnalyser >> logFileStreamDo: aBlock [
-  | filePaths logFileName |
+  | logFileName |
   logFileName := 'download_best.json.log'.
-  filePaths := OrderedCollection new.
-  filePaths add: '/run/media/spr/BACKUP001/Downloads/'.
-  filePaths add: '/Volumes/DATAX01/Downloads/'.
-  filePaths 
+  self logFilePaths 
     detect: [ :path | (path , logFileName) asFileReference isFile ] 
     ifFound: [ :path | (path , logFileName) asFileReference readStreamDo: aBlock ] 
     ifNone: [ NotFound signal: 'log file not found' ]
