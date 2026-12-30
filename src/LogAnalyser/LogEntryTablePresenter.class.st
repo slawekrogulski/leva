@@ -117,7 +117,7 @@ LogEntryTablePresenter >> initializeWindow: aWindowPresenter [
 	super initializeWindow: aWindowPresenter.
 	aWindowPresenter
 		title: 'Log Entries by Date';
-		initialExtent: 700 @ 450
+		initialExtent: 1200 @ 1800
 ]
 
 { #category : 'initialization' }
