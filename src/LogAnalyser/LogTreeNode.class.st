@@ -59,12 +59,17 @@ LogTreeNode >> file [
 
 { #category : 'accessing' }
 LogTreeNode >> label [
-	^ label ifNil: [ '' ] ifNotNil: [ children ifNil: [ label ] ifNotNil: [label , ' (', self count asString , ')']]
+	^ label ifNil: [ '' ] ifNotNil: [ children ifNil: [ label ] ifNotNil: [label ", ' (', self count asString , ')'"]]
 ]
 
 { #category : 'accessing' }
 LogTreeNode >> label: aString [
 	label := aString
+]
+
+{ #category : 'as yet unclassified' }
+LogTreeNode >> showCount [
+  ^ children ifNotNil: [ self count asString ] ifNil: [ '' ]
 ]
 
 { #category : 'accessing' }
@@ -75,4 +80,14 @@ LogTreeNode >> title [
 { #category : 'accessing' }
 LogTreeNode >> title: aString [
 	title := aString
+]
+
+{ #category : 'as yet unclassified' }
+LogTreeNode >> titleOrFile [
+  ^children ifNil: [self title ifEmpty: [ self file ]] ifNotNil: [ '' ]
+]
+
+{ #category : 'as yet unclassified' }
+LogTreeNode >> titleOrFileIcon [
+  ^children ifNil: [ self title ifEmpty: [ 'F' ] ifNotEmpty: ['T'] ] ifNotNil: [ '' ]
 ]
