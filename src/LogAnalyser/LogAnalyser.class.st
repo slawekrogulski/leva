@@ -52,11 +52,11 @@ LogAnalyser >> logFileName [
 
 { #category : 'as yet unclassified' }
 LogAnalyser >> logFilePaths [
-  |fps|
-  fps := OrderedCollection new.
-  fps add: '/run/media/spr/BACKUP001/Downloads/'.
-  fps add: '/Volumes/DATAX01/Downloads/'.
-  ^#('/run/media/spr/BACKUP001/Downloads/' '/Volumes/DATAX01/Downloads/')
+  ^#(
+    '/run/media/spr/BACKUP001/Downloads/'
+    '/Volumes/DATAX01/Downloads/'
+    '/run/media/spr/WHITEBUF01/Downloads/'
+    )
 ]
 
 { #category : 'accessing' }
