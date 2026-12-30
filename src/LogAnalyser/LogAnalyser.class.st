@@ -19,15 +19,27 @@ filePath := '/run/media/spr/BACKUP001/Downloads/download_best.json.log' asFileRe
 filePath := '/Volumes/DATAX01/Downloads/download_best.json.log' asFileReference ."
 "Or: filePath := UIManager default chooseExistingFileReference: 'Select JSONL log' extensions: #('jsonl' 'ndjson' 'log' 'txt')."
 
-records := OrderedCollection new.
-self logFileStreamDo: [ :stream |
+  records := self logFileStreamDo: "[ :stream |
+	|col |
+	col := OrderedCollection new.
+	1 to: 10 do: [:i | 
+		|e| 
+		e := stream nextLine trimBoth. 
+		col add: e. e traceCr. '---' traceCr.].
+	""(stream next: 10) do: [:e | col add: e. Transcript show: (e asString);cr.].""
+	col ]."
+  [ :stream |
+	| col |
+	col := OrderedCollection new.
 	[ stream atEnd ] whileFalse: [
 		| line |
 		line := stream nextLine trimBoth.
 		line ifNotEmpty: [
-			[ records add: (LogEntry fromJsonString: line) ]
+			[ col add: (LogEntry fromJsonString: line) ]
 				on: Error
-				do: [ :ex | Transcript show: 'Skipped: '; show: line; cr ] ] ] ].
+				do: [ :ex | Transcript show: 'Skipped: '; show: line; cr ] ] ] .
+		col ].
+	records ifNil: [ Transcript show: 'file was not found'; cr. ]
 "
 records := OrderedCollection new.
 filePath readStreamDo: [ :stream |
