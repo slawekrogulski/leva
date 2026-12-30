@@ -95,17 +95,26 @@ LogEntryTablePresenter >> initializePresenters [
 	table := self newTreeTable
 		addColumn:( (SpStringTableColumn
 			title: 'Period'
-			evaluated: [ :node | node label ]) width: 120);
+			evaluated: #label) 
+			width: 150);
+		addColumn: ( (SpStringTableColumn 
+		  title: '###'
+		  evaluated: #showCount ) 
+		  width: 50; 
+		  displayAlignment: [ :e | SpColumnAlignment right ] );
 		addColumn: ((SpStringTableColumn
 			title: 'Date'
-			evaluated: [ :node | node date ]) width: 120);
+			evaluated: #date) 
+			width: 120;
+			displayAlignment: [:e | SpColumnAlignment right] );
 		addColumn: ((SpStringTableColumn 
 		  title: ''
-		  evaluated: [:node | node children ifEmpty: [ node title ifEmpty: [ 'F' ] ifNotEmpty: [ 'T' ] ] ifNotEmpty: [ '' ]])
-		  width: 10);
+		  evaluated: #titleOrFileIcon)
+		  width: 20;
+		  displayAlignment: [:e | SpColumnAlignment center ]);
 		addColumn: (SpStringTableColumn
 			title: 'Title'
-			evaluated: [ :node | node title ifEmpty: [ node file ] ]);
+			evaluated: #titleOrFile);
 		roots: self buildTree;
 		children: [ :node | node children ];
 		whenActivatedDo: [ :n | n selectedItem ifNotNil: [ :e | e inspect ] ]
