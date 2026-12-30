@@ -61,12 +61,12 @@ LogAnalyser >> logFilePaths [
 
 { #category : 'accessing' }
 LogAnalyser >> logFileStreamDo: aBlock [
-  | logFileName |
-  logFileName := 'download_best.json.log'.
-  self logFilePaths 
-    detect: [ :path | (path , logFileName) asFileReference isFile ] 
-    ifFound: [ :path | (path , logFileName) asFileReference readStreamDo: aBlock ] 
-    ifNone: [ NotFound signal: 'log file not found' ]
+  | fileRef |
+  ^self logFilePaths 
+    detect:  [ :path | fileRef := (path ,self logFileName) asFileReference. fileRef isFile ] 
+    ifFound: [ :path | Transcript show: ('found log: ',fileRef asString);cr .fileRef readStreamDo: aBlock ] 
+    ifNone: [ nil ]
+    "ifNone: [ NotFound signal: 'log file not found' ]"
 
 ]
 
